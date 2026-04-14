@@ -1,6 +1,6 @@
 """
 1. Calcular o valor da cobrança; feito
-2. Saber a quantidade de veículos que estão estacionados por tipo (motocicleta, carro de passeio, camionete);
+2. Saber a quantidade de veículos que estão estacionados por tipo (motocicleta, carro de passeio, camionete); feito
 3. Saber o valor total arrecadado até o momento; feito
 4. Ter controle da quantidade de veículos estacionados que estão isentos. feito
 """
@@ -25,7 +25,7 @@ while continuar == "s":
     entradaMinuto = int(input("Minuto de entrada"))
     saidaHora = int(input("Horário de saída"))
     saidaMinuto = int(input("Minuto de saída"))
-    
+
     if entradaHora < 8 or saidaHora > 18:
         print("ERROR:horario fora de funcionamento")
         break
@@ -38,13 +38,13 @@ while continuar == "s":
     minutos = totalEmMinuto % 60
 
 # transforma a string em lowerCase para não ter erro no if
-    modelo = modelo.lower()
+    modelo = modelo.lower().replace("ã", "a")
 # condição que descobre o tipo do modelo de veículos
     if modelo == "moto":
         moto += 1
     elif modelo == "carro":
         carro += 1
-    elif modelo == "caminhão" or "caminhao":
+    elif modelo == "caminhao":
         caminhao += 1
 
 # função que calcula a taxa
@@ -73,7 +73,7 @@ while continuar == "s":
     continuar = input(
         "Você deseja adicionar mais um veículo ao estacionamento? s/n?")
 
-#mostra os dados
+# mostra os dados
 if continuar == "n":
-    print("moto{}, carro{}, caminhao{}, totalArrecadado{}, Insentos{}" .format(
-    moto, carro, caminhao, totalArrecadado, veiculosInsentos))
+    print(
+        f"No final do dia teremos: {moto} moto(s), {carro} carro(s), {caminhao} caminhao, {totalArrecadado} reais arrecadados, {veiculosInsentos} veículosInsentos")
